@@ -2,47 +2,120 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07152f">
-<title>EL CÍRCULO 💙</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>EL CÍRCULO · Nuestra amistad</title>
 <style>
-:root{color-scheme:dark;--blue:#42a5ff;--cyan:#8de7ff}
+:root{color-scheme:dark;--bg:#071426;--panel:#0d2038;--line:#23415e;--blue:#77c8ff;--muted:#a8bfd3}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#f4f8ff;background:radial-gradient(circle at 50% 35%,#173d72 0,#0a1b39 42%,#030914 100%);display:grid;place-items:center;overflow-x:hidden;padding:28px 16px}
-main{width:min(760px,100%);text-align:center;position:relative}
-h1{font-size:clamp(2.5rem,9vw,5rem);letter-spacing:.12em;margin:0;color:#d9efff;text-shadow:0 0 24px #42a5ff80}
-.sub{color:#b8d8f6;font-size:1.05rem;margin:12px 0 30px}
-.orbit{width:min(78vw,340px);aspect-ratio:1;margin:0 auto 28px;border:1px solid #64bdff8c;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 35px #258dff35,inset 0 0 35px #258dff22;animation:glow 3s ease-in-out infinite}
-.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #7bd8ff50;border-radius:50%;inset:17px;animation:spin 18s linear infinite}
-.orbit:after{inset:36px;animation-direction:reverse;animation-duration:24s}
-.core{font-size:clamp(5rem,22vw,8rem);color:#58baff;text-shadow:0 0 18px #36a9ff,0 0 55px #168cff;animation:pulse 1.8s ease-in-out infinite;z-index:1}
-.people{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0 26px}
-.person{border:1px solid #65baff66;background:#10294dcc;border-radius:999px;padding:12px 19px;color:#e8f5ff;box-shadow:0 5px 22px #0004}
-button{border:0;border-radius:999px;padding:14px 24px;font-weight:750;font-size:1rem;color:#04152b;background:linear-gradient(135deg,#b8edff,#48aaff);box-shadow:0 8px 28px #279dff55;cursor:pointer;transition:transform .2s}
-button:active{transform:scale(.96)}
-#message{min-height:32px;color:#bce8ff;margin:18px 0 0;font-size:1.05rem}
-footer{color:#7599bc;font-size:.85rem;margin-top:35px}
-.float{position:fixed;bottom:-30px;color:#55baff;opacity:0;pointer-events:none;animation:rise 5s linear forwards}
-@keyframes pulse{50%{transform:scale(1.12)}}
-@keyframes glow{50%{box-shadow:0 0 55px #258dff70,inset 0 0 45px #258dff40}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.8}100%{transform:translateY(-110vh) scale(1.3);opacity:0}}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#17395d 0,#091a30 48%,#050d19 100%);color:#edf7ff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:22px 15px}
+main{width:min(680px,100%);margin:auto;text-align:center}
+.screen{display:none;animation:appear .65s ease both}.screen.active{display:block}
+.brand{font-size:.76rem;letter-spacing:.32em;color:#8cb9d9;text-transform:uppercase;margin-bottom:15px}
+h1{font-size:clamp(2.2rem,9vw,4.3rem);letter-spacing:.1em;margin:0;color:#e5f4ff;font-weight:650}
+h2{font-size:clamp(1.5rem,5vw,2.2rem);font-weight:600;margin:8px 0 12px}
+p{color:var(--muted);line-height:1.65}
+.lead{max-width:440px;margin:12px auto 28px}
+.panel{background:#0b1d32c9;border:1px solid #294662;border-radius:25px;padding:clamp(22px,5vw,38px);box-shadow:0 22px 70px #0005}
+button{border:1px solid transparent;border-radius:999px;padding:13px 23px;font:600 1rem inherit;cursor:pointer;transition:.2s}
+.primary{background:#c5eaff;color:#092039;box-shadow:0 8px 28px #55b9ff28}
+.secondary{background:transparent;border-color:#46627d;color:#d9edff}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible{outline:2px solid #9edcff;outline-offset:4px}
+.hug{display:flex;justify-content:center;align-items:center;gap:0;margin:22px auto 26px;height:155px}
+.friend{font-size:4.7rem;filter:drop-shadow(0 8px 16px #0005);animation:sway 2.4s ease-in-out infinite}
+.friend:nth-child(2){z-index:1;animation-delay:.2s;transform:scale(1.13)}
+.friend:first-child{margin-right:-12px}.friend:last-child{margin-left:-12px;animation-delay:.4s}
+.progress{height:4px;background:#1b344d;border-radius:8px;margin:0 0 23px;overflow:hidden}.bar{height:100%;width:0;background:#86d0ff;transition:width .3s}
+.qnum{font-size:.75rem;letter-spacing:.2em;color:#8fb6d4;text-transform:uppercase}
+.question{font-size:1.35rem;color:#eff8ff;margin:12px 0 20px}
+.answers{display:grid;gap:10px}
+.answer{width:100%;background:#102842;border:1px solid #2c4b68;color:#e6f4ff;text-align:left;border-radius:15px;padding:14px 16px}
+.answer.selected{border-color:#91d5ff;background:#173a59;box-shadow:inset 0 0 0 1px #91d5ff}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.nav button{flex:1}
+.orbit{width:min(64vw,245px);aspect-ratio:1;margin:12px auto 20px;border:1px solid #5daeea66;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 45px #269bff24,inset 0 0 35px #269bff17}
+.orbit:before,.orbit:after{content:"";position:absolute;inset:15px;border:1px solid #7dcaff42;border-radius:50%;animation:rotate 20s linear infinite}.orbit:after{inset:31px;animation-direction:reverse;animation-duration:27s}
+.heart{font-size:6.2rem;color:#79caff;text-shadow:0 0 18px #4cb5ff,0 0 48px #178bff;animation:beat 1.9s ease-in-out infinite;z-index:1}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.photo{aspect-ratio:1;border:1px dashed #557896;border-radius:17px;background:#10243a;overflow:hidden;display:grid;place-items:center;position:relative;color:#9bbbd5;font-size:.82rem}
+.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo label{cursor:pointer;padding:8px}.photo input{display:none}
+.photo-name{font-size:.8rem;color:#a9c8e2;margin-top:7px}
+.memory{background:#10243a;border:1px solid #294862;border-radius:16px;padding:14px;margin:9px 0;text-align:left;color:#d9efff}
+.memory small{display:block;color:#86b5d8;margin-bottom:5px}
+footer{font-size:.78rem;color:#6686a3;margin:26px 0 5px}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+@keyframes beat{50%{transform:scale(1.12)}}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@media(max-width:440px){.friend{font-size:3.8rem}.hug{height:125px}.gallery{gap:7px}.photo{border-radius:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
+<section class="screen active" id="welcome">
+<div class="brand">Una historia de amistad</div>
 <h1>EL CÍRCULO</h1>
-<p class="sub">Tres amigos. Una amistad. Un solo círculo. 💙</p>
-<div class="orbit" aria-label="Corazón azul que representa la amistad"><div class="core">♥</div></div>
-<div class="people" aria-label="Integrantes"><span class="person">Antony</span><span class="person">Yeferson</span><span class="person">Gabriel</span></div>
-<button id="like" type="button">💙 Dejar mi like</button>
-<p id="message" aria-live="polite">La amistad nos mantiene unidos.</p>
-<footer>Hecho para EL CÍRCULO · Siempre unidos 💙</footer>
+<p class="lead">Hay amistades que se convierten en familia. Esta historia es nuestra. 💙</p>
+<div class="panel">
+<div style="font-size:2rem;color:#9bd9ff">✦</div>
+<p>Un pequeño lugar para recordar lo que nos une.</p>
+<button class="primary" onclick="go('hug')">Entrar al círculo <span aria-hidden="true">→</span></button>
+</div>
+</section>
+
+<section class="screen" id="hug">
+<div class="brand">Siempre juntos</div>
+<h2>Un abrazo, tres historias</h2>
+<p>Antony · Yeferson · Gabriel</p>
+<div class="hug" aria-label="Tres amigos abrazándose"><span class="friend">🧑🏻‍🤝‍🧑🏽</span><span class="friend">🫂</span><span class="friend">🧑🏽‍🤝‍🧑🏻</span></div>
+<p>Distintos caminos, pero un mismo círculo.</p>
+<button class="primary" onclick="startQuestions()">Continuar →</button>
+</section>
+
+<section class="screen" id="quiz">
+<div class="brand">Unas preguntas para recordar</div>
+<div class="panel">
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="qnum" id="qnum">Pregunta 1 de 5</div>
+<div class="question" id="question"></div>
+<div class="answers" id="answers"></div>
+<div class="nav"><button class="secondary" id="back" onclick="move(-1)">Atrás</button><button class="primary" id="next" onclick="move(1)">Siguiente</button></div>
+</div>
+</section>
+
+<section class="screen" id="memories">
+<div class="brand">Nuestros recuerdos</div>
+<h2>Lo que nos une 💙</h2>
+<div class="orbit"><div class="heart">♥</div></div>
+<p>Un corazón, tres amigos y un montón de historias por contar.</p>
+<div class="gallery">
+<div><div class="photo"><label for="p1">＋<br>Agregar foto</label><input id="p1" type="file" accept="image/*" onchange="preview(this,'img1')"><img id="img1" alt="Foto de Antony" hidden></div><div class="photo-name">Antony</div></div>
+<div><div class="photo"><label for="p2">＋<br>Agregar foto</label><input id="p2" type="file" accept="image/*" onchange="preview(this,'img2')"><img id="img2" alt="Foto de Yeferson" hidden></div><div class="photo-name">Yeferson</div></div>
+<div><div class="photo"><label for="p3">＋<br>Agregar foto</label><input id="p3" type="file" accept="image/*" onchange="preview(this,'img3')"><img id="img3" alt="Foto de Gabriel" hidden></div><div class="photo-name">Gabriel</div></div>
+</div>
+<div id="answersSummary"></div>
+<p style="font-size:.82rem">Puedes elegir las fotos desde tu celular para ver cómo quedan.</p>
+<button class="secondary" onclick="go('welcome')">Volver al inicio</button>
+</section>
+<footer>EL CÍRCULO · Una amistad que siempre encuentra su camino</footer>
 </main>
 <script>
-const button=document.getElementById('like'),message=document.getElementById('message');let liked=false;
-button.addEventListener('click',()=>{liked=!liked;button.textContent=liked?'💙 Like enviado':'💙 Dejar mi like';message.textContent=liked?'¡Tu like ya forma parte del círculo!':'Puedes dejar tu like cuando quieras.';for(let i=0;i<12;i++){const heart=document.createElement('span');heart.className='float';heart.textContent='♥';heart.style.left=(Math.random()*100)+'vw';heart.style.fontSize=(16+Math.random()*25)+'px';heart.style.animationDelay=(Math.random()*.7)+'s';document.body.appendChild(heart);setTimeout(()=>heart.remove(),6000);}});
+const questions=[
+{q:"¿Qué es lo que más representa a nuestro grupo?",a:["La confianza","Las risas y locuras","Estar cuando alguien lo necesita","Todo lo anterior 💙"]},
+{q:"¿Cuál sería nuestro plan perfecto?",a:["Salir a dar una vuelta","Jugar y pasar el rato","Recordar anécdotas","Cualquier plan juntos"]},
+{q:"¿Qué nunca debería faltar entre amigos?",a:["Respeto","Lealtad","Apoyo","Todas las anteriores"]},
+{q:"Si nuestro grupo tuviera un lema, ¿cuál sería?",a:["Tres amigos, un solo círculo","Siempre firmes","La amistad primero","Juntos en cada aventura"]},
+{q:"¿Qué deseo para esta amistad?",a:["Que dure muchos años","Que nunca falten las risas","Seguir creando recuerdos","Que sigamos unidos"]}];
+let index=0;const chosen={};
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function startQuestions(){index=0;renderQuestion();go('quiz');}
+function renderQuestion(){const item=questions[index];document.getElementById('qnum').textContent='Pregunta '+(index+1)+' de '+questions.length;document.getElementById('question').textContent=item.q;document.getElementById('bar').style.width=((index+1)/questions.length*100)+'%';document.getElementById('back').style.visibility=index===0?'hidden':'visible';document.getElementById('next').textContent=index===questions.length-1?'Ver recuerdos 💙':'Siguiente';const holder=document.getElementById('answers');holder.innerHTML='';item.a.forEach((answer,n)=>{const b=document.createElement('button');b.className='answer'+(chosen[index]===n?' selected':'');b.textContent=answer;b.onclick=()=>{chosen[index]=n;renderQuestion();};holder.appendChild(b);});}
+function move(direction){if(direction>0&&chosen[index]===undefined){document.getElementById('question').textContent='Elige una respuesta para continuar 💙';return;}index+=direction;if(index<0)index=0;if(index>=questions.length){showSummary();go('memories');return;}renderQuestion();}
+function showSummary(){const box=document.getElementById('answersSummary');box.innerHTML='';questions.forEach((q,i)=>{const div=document.createElement('div');div.className='memory';const small=document.createElement('small');small.textContent=q.q;div.append(small,document.createTextNode(q.a[chosen[i]]??'Sin respuesta'));box.appendChild(div);});}
+function preview(input,id){const file=input.files&&input.files[0];if(!file)return;const img=document.getElementById(id);const reader=new FileReader();reader.onload=()=>{img.src=reader.result;img.hidden=false;};reader.readAsDataURL(file);input.parentElement.querySelector('label').textContent='Cambiar foto';}
 </script>
 </body>
 </html>

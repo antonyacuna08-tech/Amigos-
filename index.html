@@ -61,17 +61,17 @@ footer{font-size:.78rem;color:#6686a3;margin:26px 0 5px}
 <p class="lead">Hay amistades que se convierten en familia. Esta historia es nuestra. 💙</p>
 <div class="panel">
 <div style="font-size:2rem;color:#9bd9ff">✦</div>
-<p>Un pequeño lugar para recordar lo que nos une.</p>
+<p>Tres amigos. Una hermandad. Recuerdos que se quedan.</p>
 <button class="primary" onclick="go('hug')">Entrar a THE THREE KINGS <span aria-hidden="true">→</span></button>
 </div>
 </section>
 
 <section class="screen" id="hug">
-<div class="brand">Siempre juntos</div>
+<div class="brand">La hermandad</div>
 <h2>Un abrazo, tres historias</h2>
 <p>Antony · Yeferson · Gabriel</p>
 <div class="hug" aria-label="Tres amigos abrazándose"><span class="friend">🧑🏻‍🤝‍🧑🏽</span><span class="friend">🫂</span><span class="friend">🧑🏽‍🤝‍🧑🏻</span></div>
-<p>Distintos caminos, pero un mismo círculo.</p>
+<p>Distintos caminos, pero un mismo hermandad.</p>
 <button class="primary" onclick="startQuestions()">Continuar →</button>
 </section>
 
@@ -107,7 +107,7 @@ const questions=[
 {q:"¿Qué es lo que más representa a nuestro grupo?",a:["La confianza","Las risas y locuras","Estar cuando alguien lo necesita","Todo lo anterior 💙"]},
 {q:"¿Cuál sería nuestro plan perfecto?",a:["Salir a dar una vuelta","Jugar y pasar el rato","Recordar anécdotas","Cualquier plan juntos"]},
 {q:"¿Qué nunca debería faltar entre amigos?",a:["Respeto","Lealtad","Apoyo","Todas las anteriores"]},
-{q:"Si nuestro grupo tuviera un lema, ¿cuál sería?",a:["Tres amigos, un solo círculo","Siempre firmes","La amistad primero","Juntos en cada aventura"]},
+{q:"Si nuestro grupo tuviera un lema, ¿cuál sería?",a:["Tres amigos, un solo hermandad","Siempre firmes","La amistad primero","Juntos en cada aventura"]},
 {q:"¿Qué deseo para esta amistad?",a:["Que dure muchos años","Que nunca falten las risas","Seguir creando recuerdos","Que sigamos unidos"]}];
 let index=0;const chosen={};
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}

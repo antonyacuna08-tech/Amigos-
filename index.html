@@ -173,6 +173,51 @@ h1{text-shadow:0 0 28px #7bcaff22;animation:titleGlow 5s ease-in-out infinite al
 
 @media(max-width:440px){#globalMusicToggle{right:10px;bottom:10px}}
 
+
+/* Pulido de universo: profundidad, movimiento suave y frases legibles */
+#universe{background:
+ radial-gradient(ellipse at 50% 44%,rgba(34,91,145,.26),transparent 42%),
+ radial-gradient(ellipse at 18% 18%,rgba(49,91,166,.16),transparent 36%),
+ radial-gradient(ellipse at 85% 78%,rgba(20,119,190,.13),transparent 34%),
+ linear-gradient(155deg,#07172d 0%,#050d1d 58%,#020711 100%)}
+#universe:after{content:"";position:absolute;inset:-20%;z-index:-1;pointer-events:none;opacity:.24;
+ background:radial-gradient(ellipse at 50% 50%,transparent 20%,rgba(83,154,220,.16) 48%,transparent 70%);
+ animation:cosmicBreath 13s ease-in-out infinite alternate}
+.nebula{animation:nebulaDrift 24s ease-in-out infinite alternate}
+.nebula.two{animation-delay:-8s}
+.planet.p1{animation:planetFloat 12s ease-in-out infinite}
+.planet.p2{animation:planetFloat 16s ease-in-out infinite reverse}
+.universe-stars{position:relative;z-index:1;gap:clamp(12px,3vw,24px);max-width:460px}
+.universe-star{position:relative;min-height:112px;border-radius:18px;transition:transform .35s ease,background .35s ease,filter .35s ease}
+.universe-star:focus-visible{outline:2px solid #b8e8ff;outline-offset:3px}
+.universe-star:hover,.universe-star.is-selected{transform:translateY(-4px);background:radial-gradient(ellipse at 50% 42%,#2c659344,transparent 72%);filter:brightness(1.15)}
+.orb-star{position:relative;width:62px;height:62px;border:1px solid #c4edff55;background:
+ radial-gradient(circle at 50% 48%,#fff 0 4%,#eafaff 7%,#a7dcff 12%,#5ba9ff66 25%,#2369b744 43%,transparent 70%);
+ filter:drop-shadow(0 0 8px #8bd8ff) drop-shadow(0 0 19px #378eff66);
+ animation:starBreath 3.8s ease-in-out infinite}
+.orb-star:before,.orb-star:after{content:"";position:absolute;left:50%;top:50%;width:130%;height:1px;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,#dff7ff99,transparent);opacity:.6}
+.orb-star:after{transform:translate(-50%,-50%) rotate(90deg);width:115%;opacity:.42}
+.universe-star:nth-child(2n) .orb-star{animation-delay:-1.4s}
+.universe-star small{display:block;line-height:1.5;white-space:normal;text-align:center;font-size:.72rem;letter-spacing:.13em;text-shadow:0 1px 9px #6dbfff66}
+#starPhrase{position:relative;z-index:1;display:grid;gap:10px;min-height:112px;align-content:center;padding:20px clamp(16px,4vw,26px);line-height:1.65;text-align:center;overflow:hidden;border:1px solid #75bce766;background:linear-gradient(145deg,#0b2340ed,#061326f2);box-shadow:inset 0 0 28px #4aaeff12,0 12px 32px #0005}
+#starPhrase:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 20%,#9bdcff0d 48%,transparent 72%);transform:translateX(-100%);animation:phraseShimmer 7s ease-in-out infinite}
+.phrase-kicker{display:block;color:#9edcff;font-size:.68rem;letter-spacing:.17em;line-height:1.4;font-weight:700}
+.phrase-message{display:block;max-width:34em;margin:auto;color:#f0f8ff;font-size:clamp(.98rem,3.8vw,1.08rem);line-height:1.7;text-wrap:pretty}
+#starPhrase.phrase-show .phrase-kicker{animation:phraseIn .45s ease both}
+#starPhrase.phrase-show .phrase-message{animation:phraseIn .7s .08s ease both}
+.galaxy-portal{box-shadow:0 18px 50px #000b,0 0 34px #318ed844,inset 0 0 0 1px #c0e8ff18;transition:transform .4s ease,box-shadow .4s ease}
+.galaxy-portal:after{content:"";position:absolute;inset:-40% -70%;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 42%,#b8e5ff22 50%,transparent 58%);transform:translateX(-45%);animation:portalGlimmer 11s ease-in-out infinite}
+.galaxy-portal:hover{transform:translateY(-3px);box-shadow:0 22px 58px #000c,0 0 42px #318ed855}
+.galaxy-portal img{will-change:transform;backface-visibility:hidden;filter:saturate(1.06) contrast(1.04)}
+@keyframes cosmicBreath{from{transform:scale(.94) rotate(-4deg);opacity:.12}to{transform:scale(1.08) rotate(5deg);opacity:.3}}
+@keyframes nebulaDrift{from{transform:translate3d(-12px,-8px,0) scale(.94)}to{transform:translate3d(22px,18px,0) scale(1.12)}}
+@keyframes planetFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes phraseIn{from{opacity:0;transform:translateY(9px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes phraseShimmer{0%,70%,100%{transform:translateX(-100%)}85%{transform:translateX(100%)}}
+@keyframes portalGlimmer{0%,65%,100%{transform:translateX(-45%)}85%{transform:translateX(45%)}}
+@media(max-width:420px){.universe-stars{gap:8px}.universe-star{min-height:104px;padding:10px 3px}.orb-star{width:54px;height:54px}#starPhrase{min-height:120px;padding:17px 14px}.portal-hint{font-size:.7rem;letter-spacing:.04em}}
+@media(prefers-reduced-motion:reduce){#universe:after,.nebula,.planet,.orb-star,.galaxy-portal:after,#starPhrase:before{animation:none!important}.galaxy-portal,.universe-star{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -429,7 +474,24 @@ async function startAmbience(){
 function toggleAmbience(){if(ambienceContext){stopAmbience();const button=document.getElementById("ambienceButton");if(button)button.textContent="♫ Activar ambiente espacial";}else startAmbience();}
 function stopAmbience(){if(ambienceContext){ambienceContext.close();ambienceContext=null;ambienceNodes=[];}}
 const starMessages={ANTONY:["Tu energía es una parte única de esta hermandad.","Que nunca te falten motivos para seguir brillando.","Tu amistad deja luz incluso en los días difíciles.","Eres una de las estrellas que hacen especial este equipo."],YEFERSON:["Tu presencia hace que esta historia sea diferente.","Que nunca se apague esa chispa que te hace único.","Cada recuerdo contigo suma algo especial.","Tu estrella siempre tendrá un lugar en este universo."],GABRIEL:["Las mejores historias también tienen risas inesperadas.","Tu forma de ser le da brillo a esta hermandad.","Que sigan llegando aventuras para recordar juntos.","Eres parte de esta constelación para siempre."]};
-let lastStarMessage="";function showStarPhrase(name){const list=starMessages[name];let phrase=list[Math.floor(Math.random()*list.length)];while(list.length>1&&phrase===lastStarMessage)phrase=list[Math.floor(Math.random()*list.length)];lastStarMessage=phrase;document.getElementById("starPhrase").innerHTML="<strong>"+name+" · UN MENSAJE DEL UNIVERSO</strong>"+phrase;}
+let lastStarMessage="";
+function showStarPhrase(name){
+ const list=starMessages[name];if(!list)return;
+ let phrase=list[Math.floor(Math.random()*list.length)];
+ while(list.length>1&&phrase===lastStarMessage)phrase=list[Math.floor(Math.random()*list.length)];
+ lastStarMessage=phrase;
+ const box=document.getElementById("starPhrase");
+ const title=document.createElement("strong"),message=document.createElement("span");
+ title.className="phrase-kicker";title.textContent=name+" · UN MENSAJE DEL UNIVERSO";
+ message.className="phrase-message";message.textContent=phrase;
+ box.classList.remove("phrase-show");box.replaceChildren(title,message);
+ void box.offsetWidth;box.classList.add("phrase-show");
+ document.querySelectorAll(".universe-star").forEach(button=>{
+  const active=button.getAttribute("onclick")?.includes("'"+name+"'");
+  button.classList.toggle("is-selected",!!active);
+  button.setAttribute("aria-pressed",active?"true":"false");
+ });
+}
 const memoryPhrases=["La amistad verdadera convierte cualquier momento en un recuerdo.","Tres caminos distintos pueden compartir el mismo cielo.","Los mejores momentos son los que se viven con hermanos.","La distancia no borra una amistad que vale de verdad.","Una hermandad se construye con confianza, risas y lealtad.","Que nunca falten historias nuevas bajo este mismo cielo."];
 function setMemoryPhrase(){document.getElementById("randomMemoryPhrase").textContent=memoryPhrases[Math.floor(Math.random()*memoryPhrases.length)];}
 function openPhotoDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open("ThreeKingsPhotos",1);req.onupgradeneeded=()=>req.result.createObjectStore("photos");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}

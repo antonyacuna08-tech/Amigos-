@@ -96,7 +96,7 @@ footer{font-size:.78rem;color:#6686a3;margin:26px 0 5px}
 .add-memory input,.add-memory textarea,.count-date{width:100%;padding:12px;border-radius:12px;border:1px solid #385875;background:#0a1d31;color:#edf7ff;font:inherit}
 .add-memory textarea{min-height:75px;resize:vertical}
 .constellation{height:245px;max-width:440px;margin:20px auto;background:radial-gradient(ellipse,#102b48,#071426 70%);border:1px solid #294d6c;border-radius:22px;overflow:hidden}
-.constellation svg{width:100%;height:100%}.star-label{fill:#e6f6ff;font:12px system-ui;letter-spacing:1px}
+.constellation svg{width:100%;height:100%}.star-label{fill:#e6f6ff;font:12px system-ui;letter-spacing:1px}.constellation circle{transform-box:fill-box;transform-origin:center;animation:starPulse 2.6s ease-in-out infinite alternate;filter:drop-shadow(0 0 7px #78caff)}.constellation circle:nth-of-type(2){animation-delay:.8s}.constellation circle:nth-of-type(3){animation-delay:1.6s}.constellation path{animation:lineGlow 3.5s ease-in-out infinite alternate}.constellation svg:after{content:"";}@keyframes starPulse{from{opacity:.55;transform:scale(.78)}to{opacity:1;transform:scale(1.28)}}@keyframes lineGlow{from{opacity:.35;stroke-width:1}to{opacity:1;stroke-width:2.5}}
 .count-wrap{padding:22px;background:#0b1d32;border:1px solid #294662;border-radius:22px;margin:22px 0}
 .count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}
 .count-unit{padding:13px 5px;background:#102842;border:1px solid #31516d;border-radius:13px}

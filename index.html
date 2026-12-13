@@ -84,6 +84,24 @@ footer{font-size:.78rem;color:#6686a3;margin:26px 0 5px}
 @keyframes rotate{to{transform:rotate(360deg)}}
 @media(max-width:440px){.friend{font-size:3.8rem}.walk-scene{height:185px}.walkers{gap:15px}.gallery{gap:7px}.photo{border-radius:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.feature-links{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:24px 0}
+.feature-links button{padding:12px 8px;font-size:.82rem}
+.timeline{position:relative;margin:24px auto;max-width:480px;text-align:left}
+.timeline:before{content:"";position:absolute;left:12px;top:5px;bottom:5px;width:2px;background:linear-gradient(#77c8ff,#244b70)}
+.timeline-entry{position:relative;margin:0 0 16px 32px;padding:14px;background:#102842;border:1px solid #294862;border-radius:14px}
+.timeline-entry:before{content:"";position:absolute;left:-26px;top:18px;width:12px;height:12px;border-radius:50%;background:#9bdcff;box-shadow:0 0 12px #67bdff}
+.timeline-entry small{color:#8fc7ed}.timeline-entry strong{display:block;margin:4px 0}
+.add-memory{display:grid;gap:9px;margin-top:18px}
+.add-memory input,.add-memory textarea,.count-date{width:100%;padding:12px;border-radius:12px;border:1px solid #385875;background:#0a1d31;color:#edf7ff;font:inherit}
+.add-memory textarea{min-height:75px;resize:vertical}
+.constellation{height:245px;max-width:440px;margin:20px auto;background:radial-gradient(ellipse,#102b48,#071426 70%);border:1px solid #294d6c;border-radius:22px;overflow:hidden}
+.constellation svg{width:100%;height:100%}.star-label{fill:#e6f6ff;font:12px system-ui;letter-spacing:1px}
+.count-wrap{padding:22px;background:#0b1d32;border:1px solid #294662;border-radius:22px;margin:22px 0}
+.count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}
+.count-unit{padding:13px 5px;background:#102842;border:1px solid #31516d;border-radius:13px}
+.count-unit strong{display:block;font-size:1.8rem;color:#a9dcff}.count-unit span{font-size:.7rem;color:#9bbbd5}
+@media(max-width:420px){.feature-links{grid-template-columns:1fr}.count-grid{gap:5px}.count-unit strong{font-size:1.4rem}}
 </style>
 </head>
 <body>
@@ -137,8 +155,12 @@ footer{font-size:.78rem;color:#6686a3;margin:26px 0 5px}
 </div>
 <div id="answersSummary"></div>
 <p style="font-size:.82rem">Puedes elegir las fotos desde tu celular para ver cómo quedan.</p>
-<button class="secondary" onclick="go('welcome')">Volver al inicio</button>
+<div class="feature-links"><button class="secondary" onclick="go('ourStory')">Nuestra historia</button><button class="secondary" onclick="go('stars')">Tres estrellas</button><button class="secondary" onclick="go('countdown')">Cuenta regresiva</button></div><button class="secondary" onclick="go('welcome')">Volver al inicio</button>
 </section>
+
+<section class="screen" id="ourStory"><div class="brand">Nuestra historia</div><h2>Tres caminos, una misma hermandad</h2><p>Agreguen momentos que quieran conservar. La historia la escriben ustedes.</p><div class="timeline" id="timeline"><div class="timeline-entry"><small>EL COMIENZO</small><strong>Todo empezó con nosotros</strong><span>Un espacio para contar cómo nació esta amistad.</span></div></div><div class="panel add-memory"><input id="storyDate" type="date"><input id="storyTitle" maxlength="70" placeholder="Título del recuerdo"><textarea id="storyNote" maxlength="240" placeholder="¿Qué pasó ese día?"></textarea><button class="primary" onclick="addStory()">Agregar a nuestra historia</button></div><button class="secondary" onclick="go('memories')">Volver a los recuerdos</button></section>
+<section class="screen" id="stars"><div class="brand">Nuestra constelación</div><h2>Tres estrellas, una hermandad</h2><div class="constellation"><svg viewBox="0 0 440 245" role="img" aria-label="Constelación de los tres amigos"><path d="M75 170 L220 55 L365 170 Z" fill="none" stroke="#75caff" stroke-width="1.5" stroke-dasharray="5 7"/><g fill="#dff5ff" stroke="#72caff" stroke-width="2"><circle cx="75" cy="170" r="9"/><circle cx="220" cy="55" r="11"/><circle cx="365" cy="170" r="9"/></g><g class="star-label" text-anchor="middle"><text x="75" y="198">ANTONY</text><text x="220" y="31">YEFERSON</text><text x="365" y="198">GABRIEL</text></g></svg></div><p>Cada uno brilla por su cuenta. Juntos forman algo único.</p><button class="secondary" onclick="go('memories')">Volver a los recuerdos</button></section>
+<section class="screen" id="countdown"><div class="brand">Un día especial</div><h2>Cuenta regresiva</h2><p>Elijan una fecha importante para los tres.</p><div class="count-wrap"><input class="count-date" type="date" id="specialDate" onchange="updateCountdown()"><input class="count-date" id="specialName" maxlength="60" placeholder="Nombre de la fecha especial" oninput="updateCountdown()"><h3 id="countTitle">Nuestro próximo recuerdo</h3><div class="count-grid"><div class="count-unit"><strong id="days">--</strong><span>DÍAS</span></div><div class="count-unit"><strong id="hours">--</strong><span>HORAS</span></div><div class="count-unit"><strong id="minutes">--</strong><span>MINUTOS</span></div><div class="count-unit"><strong id="seconds">--</strong><span>SEGUNDOS</span></div></div><p id="countMessage">Seleccionen una fecha para comenzar.</p></div><button class="secondary" onclick="go('memories')">Volver a los recuerdos</button></section>
 <footer>THE THREE KINGS · Tres amigos. Una sola historia.</footer>
 </main>
 <script>
@@ -155,6 +177,10 @@ function renderQuestion(){const item=questions[index];document.getElementById('q
 function move(direction){if(direction>0&&chosen[index]===undefined){document.getElementById('question').textContent='Elige una respuesta para continuar 💙';return;}index+=direction;if(index<0)index=0;if(index>=questions.length){showSummary();go('letter');return;}renderQuestion();}
 function showSummary(){const box=document.getElementById('answersSummary');box.innerHTML='';questions.forEach((q,i)=>{const div=document.createElement('div');div.className='memory';const small=document.createElement('small');small.textContent=q.q;div.append(small,document.createTextNode(q.a[chosen[i]]??'Sin respuesta'));box.appendChild(div);});}
 function preview(input,id){const file=input.files&&input.files[0];if(!file)return;const img=document.getElementById(id);const reader=new FileReader();reader.onload=()=>{img.src=reader.result;img.hidden=false;};reader.readAsDataURL(file);input.parentElement.querySelector('label').textContent='Cambiar foto';}
+
+function addStory(){const date=document.getElementById("storyDate").value;const title=document.getElementById("storyTitle").value.trim();const note=document.getElementById("storyNote").value.trim();if(!title||!note){alert("Escribe un título y un recuerdo.");return;}const entry=document.createElement("div");entry.className="timeline-entry";const small=document.createElement("small");small.textContent=date||"UN RECUERDO";const strong=document.createElement("strong");strong.textContent=title;const desc=document.createElement("span");desc.textContent=note;entry.append(small,strong,desc);document.getElementById("timeline").appendChild(entry);document.getElementById("storyTitle").value="";document.getElementById("storyNote").value="";}
+function updateCountdown(){const raw=document.getElementById("specialDate").value;const name=document.getElementById("specialName").value.trim();document.getElementById("countTitle").textContent=name||"Nuestro próximo recuerdo";if(!raw){document.getElementById("countMessage").textContent="Seleccionen una fecha para comenzar.";return;}const diff=new Date(raw+"T00:00:00").getTime()-Date.now();if(diff<=0){["days","hours","minutes","seconds"].forEach(id=>document.getElementById(id).textContent="0");document.getElementById("countMessage").textContent="¡Llegó el día especial!";return;}const t=Math.floor(diff/1000);document.getElementById("days").textContent=Math.floor(t/86400);document.getElementById("hours").textContent=Math.floor(t%86400/3600);document.getElementById("minutes").textContent=Math.floor(t%3600/60);document.getElementById("seconds").textContent=t%60;document.getElementById("countMessage").textContent="Cada segundo nos acerca a otro recuerdo.";}
+setInterval(()=>{if(document.getElementById("countdown").classList.contains("active"))updateCountdown();},1000);
 </script>
 </body>
 </html>
